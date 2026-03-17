@@ -1,0 +1,52 @@
+---
+import { CATEGORIES } from '../data/constants';
+
+interface Props {
+  posts: Array<{
+    slug: string;
+    title: string;
+    description: string;
+    category: string;
+  }>;
+}
+
+const { posts } = Astro.props;
+if (posts.length === 0) return;
+
+const left = posts[0];
+const right = posts[1];
+const leftCfg = CATEGORIES[left.category as keyof typeof CATEGORIES] || CATEGORIES.understanding;
+const rightCfg = right ? (CATEGORIES[right.category as keyof typeof CATEGORIES] || CATEGORIES.understanding) : null;
+---
+
+<div id="featured-wrap">
+  <div class="section-header">
+    <span class="section-title">Start here</span>
+    <span class="section-count">Essential reading</span>
+  </div>
+  <div class="featured-article" id="featured-row">
+    <div class="featured-left">
+      <span class="issue-marker">Essential</span>
+      <span class={`cat-label ${leftCfg.class}`}>{leftCfg.label}</span>
+      <div class="featured-title">
+        <a href={`/${left.slug}`}>{left.title}</a>
+      </div>
+      <div class="featured-desc">{left.description}</div>
+      <a class="read-more" href={`/${left.slug}`}>Read article</a>
+    </div>
+    <div class="featured-right">
+      <div class="featured-right-inner">
+        {right && rightCfg && (
+          <>
+            <span class={`cat-label ${rightCfg.class}`}>{rightCfg.label}</span>
+            <div class="featured-title">
+              <a href={`/${right.slug}`}>{right.title}</a>
+            </div>
+            <div class="featured-desc">{right.description}</div>
+            <a class="read-more" href={`/${right.slug}`}>Read article</a>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</div>

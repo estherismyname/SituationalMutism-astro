@@ -1,0 +1,89 @@
+---
+import { SITE_URL, SITE_NAME } from '../data/constants';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import '../styles/globals.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogType?: string;
+  ogImage?: string;
+  jsonLd?: object;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl,
+  ogType = 'website',
+  ogImage,
+  jsonLd,
+} = Astro.props;
+
+const canonical = canonicalUrl || new URL(Astro.url.pathname, SITE_URL).href;
+const ogImageUrl = ogImage ? (ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`) : undefined;
+
+const globalJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: 'Parent-to-parent support for families navigating selective mutism',
+      publisher: { '@id': `${SITE_URL}/#author` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#author`,
+      name: 'Esther',
+      url: `${SITE_URL}/about`,
+      sameAs: ['https://www.linkedin.com/in/esthersmith1/'],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Global JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(globalJsonLd)} />
+
+    <!-- Page-specific JSON-LD -->
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <noscript>
+      <style set:html=".reveal{opacity:1!important;transform:none!important}"></style>
+    </noscript>
+  </head>
+  <body>
+    <CookieBanner />
+    <Masthead />
+    <slot />
+    <Footer />
+    <ScrollReveal />
+  </body>
+</html>

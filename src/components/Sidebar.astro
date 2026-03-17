@@ -1,0 +1,41 @@
+---
+interface Props {
+  posts: Array<{
+    slug: string;
+    title: string;
+    label: string;
+  }>;
+}
+
+const { posts } = Astro.props;
+---
+
+<aside class="sidebar" aria-label="More articles">
+  <div class="sidebar-block">
+    <div class="sidebar-heading">More articles</div>
+    <ul class="sidebar-links">
+      {posts.map((sp) => (
+        <li>
+          <span class="sidebar-cat">{sp.label}</span>
+          <a href={`/${sp.slug}`}>{sp.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="sidebar-block sidebar-coach">
+    <div class="sidebar-heading">Need more than information?</div>
+    <p>
+      An AI tool trained on SM frameworks — strategies specific to your child, not
+      generic advice.
+    </p>
+    <a
+      href="https://smpocketcoach.com"
+      class="sidebar-cta"
+      target="_blank"
+      rel="noopener"
+    >
+      SM Pocket Coach &rarr;
+    </a>
+  </div>
+</aside>

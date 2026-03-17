@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryNav from '../components/CategoryNav.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import PostCard from '../components/PostCard.astro';
+import PostListRow from '../components/PostListRow.astro';
+import NewsletterStrip from '../components/NewsletterStrip.astro';
+import HouseAd from '../components/HouseAd.astro';
+import { CATEGORIES_ORDER, CATEGORIES, SITE_URL } from '../data/constants';
+import { isPublished } from '../lib/utils';
+
+const allPosts = (await getCollection('posts'))
+  .filter((p) => isPublished(p.data.date))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+// Featured: posts with featured="true", up to 2. Fall back to two newest.
+let featured = allPosts.filter((p) => p.data.featured === 'true');
+if (featured.length < 2) {
+  const nonFeatured = allPosts.filter((p) => p.data.featured !== 'true');
+  featured = [...featured, ...nonFeatured].slice(0, 2);
+}
+const featuredSlugs = new Set(featured.slice(0, 2).map((p) => p.data.slug));
+
+// Remaining posts grouped by category
+const byCat: Record<string, typeof allPosts> = {};
+for (const p of allPosts) {
+  if (featuredSlugs.has(p.data.slug)) continue;
+  const cat = p.data.category || 'understanding';
+  if (!byCat[cat]) byCat[cat] = [];
+  byCat[cat].push(p);
+}
+
+const featuredData = featured.slice(0, 2).map((p) => ({
+  slug: p.data.slug,
+  title: p.data.title,
+  description: p.data.description,
+  category: p.data.category,
+}));
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE_URL}/#blog`,
+  url: SITE_URL,
+  name: 'Situational Mutism',
+  author: { '@id': `${SITE_URL}/#author` },
+};
+---
+
+<BaseLayout
+  title="Selective Mutism Support for Parents | Situational Mutism"
+  description="Parent-to-parent support for families navigating selective mutism. Evidence-based strategies, real experience, no waiting list."
+  canonicalUrl={`${SITE_URL}/`}
+  ogImage="/images/og-homepage.jpg"
+  jsonLd={blogJsonLd}
+>
+  <CategoryNav />
+
+  <section class="hero-section">
+    <div class="hero-section-inner">
+      <p class="hero-eyebrow" id="hero-eyebrow">Selective Mutism</p>
+      <h1 class="hero-section-headline" id="hero-title">Understanding Selective Mutism</h1>
+      <p class="hero-section-sub" id="hero-sub">
+        Evidence-based guidance and strategies for navigating selective mutism,
+        sometimes referred to as situational mutism.
+      </p>
+      <div class="hero-section-rule" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="page-wrap">
+    <FeaturedArticle posts={featuredData} />
+
+    {CATEGORIES_ORDER.map((cat) => {
+      const posts = byCat[cat];
+      if (!posts || posts.length === 0) return null;
+      const cfg = CATEGORIES[cat];
+      const useList = cfg.layout === 'list';
+
+      return (
+        <div class="section-spacer reveal" id={`cat-wrap-${cat}`}>
+          <div class="section-header" id={cfg.id}>
+            <span class="section-title">{cfg.title}</span>
+            <span class="section-count">
+              {posts.length} {posts.length === 1 ? 'article' : 'articles'}
+            </span>
+          </div>
+
+          {useList ? (
+            <div class="list-section">
+              {posts.map((p) => (
+                <PostListRow post={{ slug: p.data.slug, title: p.data.title, description: p.data.description, category: p.data.category }} />
+              ))}
+            </div>
+          ) : (
+            <div class="cards-grid">
+              {posts.map((p) => (
+                <PostCard post={{ slug: p.data.slug, title: p.data.title, description: p.data.description, category: p.data.category }} />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    })}
+
+    <NewsletterStrip />
+    <HouseAd />
+  </div>
+</BaseLayout>

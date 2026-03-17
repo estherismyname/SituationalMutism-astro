@@ -1,0 +1,95 @@
+---
+import { GA_ID } from '../data/constants';
+---
+
+<div
+  id="cookie-banner"
+  role="dialog"
+  aria-label="Cookie consent"
+  aria-live="polite"
+  style="display:none"
+>
+  <p>
+    This site uses Google Analytics to understand how parents find this content —
+    nothing more. No data sold or shared.
+    <a href="/cookies">Cookie policy</a>.
+  </p>
+  <div class="cookie-actions">
+    <button
+      id="cookie-accept"
+      class="cookie-btn cookie-btn-accept"
+    >
+      Accept
+    </button>
+    <button
+      id="cookie-decline"
+      class="cookie-btn cookie-btn-decline"
+    >
+      No thanks
+    </button>
+  </div>
+</div>
+
+<script define:vars={{ GA_ID }}>
+  const COOKIE_KEY = 'sm_cookie_consent';
+  const EXPIRY_DAYS = 365;
+
+  function getConsent() {
+    try {
+      const item = localStorage.getItem(COOKIE_KEY);
+      if (!item) return null;
+      const parsed = JSON.parse(item);
+      if (Date.now() > parsed.expires) {
+        localStorage.removeItem(COOKIE_KEY);
+        return null;
+      }
+      return parsed.value;
+    } catch {
+      return null;
+    }
+  }
+
+  function setConsent(value) {
+    const expires = Date.now() + EXPIRY_DAYS * 24 * 60 * 60 * 1000;
+    localStorage.setItem(COOKIE_KEY, JSON.stringify({ value, expires }));
+  }
+
+  function loadGA() {
+    if (window._gaLoaded) return;
+    window._gaLoaded = true;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
+  const banner = document.getElementById('cookie-banner');
+  const consent = getConsent();
+
+  if (consent === 'accepted') {
+    loadGA();
+  } else if (!consent) {
+    setTimeout(() => {
+      banner.style.display = '';
+      banner.style.transform = '';
+    }, 100);
+  }
+
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    setConsent('accepted');
+    loadGA();
+    banner.style.transform = 'translateY(100%)';
+    setTimeout(() => { banner.style.display = 'none'; }, 400);
+  });
+
+  document.getElementById('cookie-decline')?.addEventListener('click', () => {
+    setConsent('declined');
+    banner.style.transform = 'translateY(100%)';
+    setTimeout(() => { banner.style.display = 'none'; }, 400);
+  });
+</script>

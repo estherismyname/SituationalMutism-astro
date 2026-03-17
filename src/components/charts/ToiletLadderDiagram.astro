@@ -1,0 +1,28 @@
+---
+const steps = [
+  { week: 'Week 1', label: 'Just Sit On It', desc: 'Getting comfortable sitting on the toilet. By end of week: half a wee.' },
+  { week: 'Week 2', label: 'Teacher to the Door', desc: 'Teacher stands at the door. Brief regression, then full wee returns.' },
+  { week: 'Week 3', label: 'Teacher in the Room', desc: 'Teacher stands chatting across doorway. Full wee with teacher present.' },
+  { week: 'Consolidation', label: 'Setback & Recovery', desc: 'Life interrupts progress. Regression to half wee, then recovery over following term.' },
+  { week: '6 months', label: 'Peer Introduction', desc: 'Friend accompanies instead of teacher. Goal: friend replaces teacher role.' },
+];
+---
+
+<figure class="chart-figure" role="img" aria-label="Toilet ladder weekly progression diagram">
+  <figcaption class="chart-title">Toilet Ladder: Step-by-Step Progression</figcaption>
+  <div class="ladder-diagram">
+    {steps.map((step, i) => (
+      <div class="ladder-step">
+        <div class="ladder-node-col">
+          <div class="ladder-node">{i + 1}</div>
+          {i < steps.length - 1 && <div class="ladder-connector"></div>}
+        </div>
+        <div class="ladder-content">
+          <span class="ladder-week">{step.week}</span>
+          <strong class="ladder-label">{step.label}</strong>
+          <span class="ladder-desc">{step.desc}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>

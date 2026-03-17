@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ToiletLadderDiagram from '../components/charts/ToiletLadderDiagram.astro';
+import SupportTierPyramid from '../components/charts/SupportTierPyramid.astro';
+import TerminologyTimeline from '../components/charts/TerminologyTimeline.astro';
+import BraveStepsFlow from '../components/charts/BraveStepsFlow.astro';
+import SmVsShyness from '../components/charts/SmVsShyness.astro';
+import NervousSystemDual from '../components/charts/NervousSystemDual.astro';
+import { SITE_URL, CATEGORIES } from '../data/constants';
+import { isPublished } from '../lib/utils';
+import { renderPostContent, splitAtHeading } from '../lib/renderPost';
+import type { CategoryKey } from '../data/constants';
+
+const POST_CHARTS: Record<string, { afterHeading: string }> = {
+  'toilet-ladder-selective-mutism': { afterHeading: 'The ladder, week by week' },
+  'ehcp-selective-mutism': { afterHeading: 'What the new system actually means' },
+  'selective-mutism-vs-situational-mutism': { afterHeading: "What's in a name? More than you'd think" },
+  'brave-steps-talking-ladder-selective-mutism': { afterHeading: 'Phase one: practising at home' },
+  'what-is-selective-mutism': { afterHeading: "Five signs it's more than shyness" },
+  'lowering-pressure-selective-mutism': { afterHeading: 'Two nervous systems, one child' },
+};
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts
+    .filter((p) => isPublished(p.data.date))
+    .map((post) => ({
+      params: { slug: post.data.slug },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+
+// Render markdown
+const { contentHtml, disclaimerHtml, relatedHtml } = await renderPostContent(post.body!);
+
+// Related posts for sidebar
+const allPosts = (await getCollection('posts'))
+  .filter((p) => isPublished(p.data.date) && p.data.slug !== data.slug);
+const same: Array<{ slug: string; title: string; label: string }> = [];
+const other: Array<{ slug: string; title: string; label: string }> = [];
+for (const p of allPosts) {
+  const entry = {
+    slug: p.data.slug,
+    title: p.data.title,
+    label: CATEGORIES[p.data.category as CategoryKey]?.label || 'Understanding SM',
+  };
+  if (p.data.category === data.category) same.push(entry);
+  else other.push(entry);
+}
+const sidebarPosts = [...same, ...other].slice(0, 6);
+
+// Format date
+const formattedDate = data.date
+  ? new Date(data.date).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+  : '';
+
+// Reading time
+const wordCount = contentHtml.replace(/<[^>]+>/g, '').split(/\s+/).length;
+const readingTime = Math.max(1, Math.round(wordCount / 230));
+
+// Title with suffix for SEO
+const suffix = ' | Situational Mutism';
+const pageTitle =
+  data.title.length + suffix.length <= 70 ? data.title + suffix : data.title.slice(0, 67) + '...';
+
+// Chart injection
+const chartConfig = POST_CHARTS[data.slug];
+let beforeHtml: string | undefined;
+let afterHtml: string | undefined;
+if (chartConfig) {
+  const parts = splitAtHeading(contentHtml, chartConfig.afterHeading);
+  if (parts) {
+    [beforeHtml, afterHtml] = parts;
+  }
+}
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  datePublished: data.date,
+  dateModified: data.date,
+  author: { '@id': `${SITE_URL}/#author` },
+  publisher: { '@id': `${SITE_URL}/#website` },
+  description: data.description,
+  image: data.image
+    ? {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}${data.image}`,
+        width: 1200,
+        height: 630,
+      }
+    : undefined,
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={data.description}
+  canonicalUrl={`${SITE_URL}/${data.slug}`}
+  ogType="article"
+  ogImage={data.image}
+  jsonLd={articleJsonLd}
+>
+  <div class="post-header-wrap">
+    <p class="post-breadcrumb">
+      <a href="/">Situational Mutism</a> &rsaquo; {data.title}
+    </p>
+    <h1 class="post-h1">{data.title}</h1>
+    <div class="post-meta-visible">
+      <span class="post-reading-time">{readingTime} min read</span>
+      {data.date && (
+        <>
+          <span class="post-meta-dot" aria-hidden="true">&middot;</span>
+          <time datetime={data.date}>{formattedDate}</time>
+        </>
+      )}
+    </div>
+    <div class="post-meta-hidden" aria-hidden="true">
+      <span>Esther</span>
+    </div>
+    <hr class="post-divider" />
+  </div>
+
+  <div class="post-layout">
+    <div class="post-body-wrap">
+      {chartConfig && beforeHtml !== undefined && afterHtml !== undefined ? (
+        <article
+          class="post-body"
+          itemscope
+          itemtype="https://schema.org/Article"
+          itemprop="articleBody"
+        >
+          <Fragment set:html={beforeHtml} />
+          {data.slug === 'what-is-selective-mutism' && <SmVsShyness />}
+          {data.slug === 'toilet-ladder-selective-mutism' && <ToiletLadderDiagram />}
+          {data.slug === 'ehcp-selective-mutism' && <SupportTierPyramid />}
+          {data.slug === 'selective-mutism-vs-situational-mutism' && <TerminologyTimeline />}
+          {data.slug === 'brave-steps-talking-ladder-selective-mutism' && <BraveStepsFlow />}
+          {data.slug === 'lowering-pressure-selective-mutism' && <NervousSystemDual />}
+          <Fragment set:html={afterHtml + disclaimerHtml + relatedHtml} />
+        </article>
+      ) : chartConfig ? (
+        <>
+          <article
+            class="post-body"
+            itemscope
+            itemtype="https://schema.org/Article"
+            itemprop="articleBody"
+            set:html={contentHtml + disclaimerHtml + relatedHtml}
+          />
+          {data.slug === 'what-is-selective-mutism' && <SmVsShyness />}
+          {data.slug === 'toilet-ladder-selective-mutism' && <ToiletLadderDiagram />}
+          {data.slug === 'ehcp-selective-mutism' && <SupportTierPyramid />}
+          {data.slug === 'selective-mutism-vs-situational-mutism' && <TerminologyTimeline />}
+          {data.slug === 'brave-steps-talking-ladder-selective-mutism' && <BraveStepsFlow />}
+          {data.slug === 'lowering-pressure-selective-mutism' && <NervousSystemDual />}
+        </>
+      ) : (
+        <article
+          class="post-body"
+          itemscope
+          itemtype="https://schema.org/Article"
+          itemprop="articleBody"
+          set:html={contentHtml + disclaimerHtml + relatedHtml}
+        />
+      )}
+    </div>
+    <Sidebar posts={sidebarPosts} />
+  </div>
+</BaseLayout>

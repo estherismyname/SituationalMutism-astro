@@ -1,0 +1,91 @@
+---
+import { CATEGORIES_ORDER, CATEGORIES } from '../data/constants';
+---
+
+<nav class="category-nav" role="tablist" aria-label="Filter by category">
+  <button
+    class="cat-pill active"
+    role="tab"
+    aria-selected="true"
+    data-cat="all"
+  >
+    All
+  </button>
+  {CATEGORIES_ORDER.map((cat) => (
+    <button
+      class="cat-pill"
+      role="tab"
+      aria-selected="false"
+      data-cat={cat}
+    >
+      {CATEGORIES[cat].label}
+    </button>
+  ))}
+</nav>
+
+<script>
+  const CATS = {
+    understanding: {
+      heroTitle: 'Understanding Selective Mutism',
+      heroSub: 'Evidence-based guidance and strategies for navigating selective mutism, sometimes referred to as situational mutism.',
+    },
+    support: {
+      heroTitle: 'Getting Support',
+      heroSub: 'Where to find help, how to navigate the system, and what to ask for at school and beyond.',
+    },
+    helps: {
+      heroTitle: 'What Helps',
+      heroSub: 'Practical strategies, techniques, and approaches that make a real difference for children with selective mutism.',
+    },
+  };
+  const ORDER = ['understanding', 'support', 'helps'];
+
+  document.querySelectorAll('.cat-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+
+      // Update active states
+      document.querySelectorAll('.cat-pill').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+
+      // Featured row
+      const fw = document.getElementById('featured-wrap');
+      if (fw) fw.style.display = cat === 'all' || cat === 'understanding' ? '' : 'none';
+
+      // Cards and list rows
+      document.querySelectorAll('.card, .list-article').forEach((el) => {
+        el.style.display = cat === 'all' || el.dataset.cat === cat ? '' : 'none';
+      });
+
+      // Category section wrappers
+      ORDER.forEach((s) => {
+        const wrap = document.getElementById('cat-wrap-' + s);
+        if (wrap) wrap.style.display = cat === 'all' || s === cat ? '' : 'none';
+      });
+
+      // Update hero text
+      const heroTitle = document.getElementById('hero-title');
+      const heroSub = document.getElementById('hero-sub');
+      if (cat === 'all') {
+        if (heroTitle) heroTitle.textContent = CATS.understanding.heroTitle;
+        if (heroSub) heroSub.textContent = CATS.understanding.heroSub;
+      } else {
+        const cfg = CATS[cat];
+        if (heroTitle) heroTitle.textContent = cfg.heroTitle;
+        if (heroSub) heroSub.textContent = cfg.heroSub;
+      }
+
+      // Smooth scroll
+      if (cat !== 'all') {
+        const target = document.getElementById('cat-wrap-' + cat);
+        if (target) {
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        }
+      }
+    });
+  });
+</script>

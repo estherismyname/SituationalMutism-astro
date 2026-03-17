@@ -1,0 +1,50 @@
+---
+const phases = [
+  {
+    phase: 'Phase 1',
+    title: 'Home Practice',
+    steps: [
+      'Bedtime games — parent pretends to be classmate',
+      'Child whispers answers and giggles',
+      'Rehearse feeling of being asked a question and surviving it',
+    ],
+  },
+  {
+    phase: 'Phase 2',
+    title: 'Location Ladder at School',
+    steps: [
+      'Rung 1: Large anonymous hallway — by session 3, full voice',
+      'Rung 2: Bench outside classroom — more visible',
+      'Rung 3: Increasingly visible, populated spaces',
+    ],
+  },
+];
+---
+
+<figure class="chart-figure" role="img" aria-label="Brave Steps talking ladder phase progression">
+  <figcaption class="chart-title">Brave Steps: Two-Phase Talking Ladder</figcaption>
+  <div class="flow-diagram">
+    {phases.map((p, i) => (
+      <>
+        <div class="flow-phase">
+          <div class="flow-phase-header">
+            <span class="flow-phase-label">{p.phase}</span>
+            <strong class="flow-phase-title">{p.title}</strong>
+          </div>
+          <ul class="flow-steps">
+            {p.steps.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          {i < phases.length - 1 && (
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="24" height="32" viewBox="0 0 24 32" fill="none">
+                <path d="M12 0v24m0 0l-7-7m7 7l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          )}
+        </div>
+      </>
+    ))}
+  </div>
+</figure>

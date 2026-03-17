@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../data/constants';
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE_URL}/about`,
+  author: { '@id': `${SITE_URL}/#author` },
+};
+---
+
+<BaseLayout
+  title="About Esther | Situational Mutism"
+  description="I'm Esther — a UK parent of two SEN children. 18 months deep in selective mutism research so my daughter didn't have to wait years for help."
+  canonicalUrl={`${SITE_URL}/about`}
+  ogImage="/images/me-phoebe-selectivemutism.jpg"
+  jsonLd={aboutJsonLd}
+>
+  <div class="about-header">
+    <div class="about-header-inner">
+      <div>
+        <h1>About</h1>
+        <p class="about-header-sub">
+          A parent-to-parent resource.
+        </p>
+      </div>
+      <div class="about-photo-wrap">
+        <img
+          src="/images/me-phoebe-selectivemutism.jpg"
+          alt="Esther and her daughter Phoebe at a school Christmas event. Phoebe is dressed as an angel, holding a wand — she has that careful, watchful expression that parents of SM children will recognise instantly."
+          width="280"
+          height="280"
+          loading="eager"
+          class="about-photo"
+        />
+      </div>
+    </div>
+  </div>
+
+  <main class="about-body">
+    <p>
+      I&rsquo;m Esther. I have two daughters, both with SEN needs, both completely
+      different from each other, and my younger daughter Phoebe has selective mutism.
+      We only identified it properly when she was 3 and about to start pre-school.
+      Before that I just thought she was painfully shy.
+    </p>
+
+    <p>
+      Once we knew what we were dealing with, I knew I needed help but I found that
+      the system was flawed and wasn&rsquo;t built for urgency. Our first referral was
+      refused because it was done by a setting in one borough, but we lived in another.
+      Then I couldn&rsquo;t find a private SALT who knew anything about selective
+      mutism.
+    </p>
+
+    <p>
+      But I know I am one of the lucky ones. I have a sister who is an Educational
+      Psychologist and pointed me to all the training materials she knew. And I had a
+      SALT friend working on the other side of the country. The more I researched and
+      learned, the more I realised I was the most important person for Phoebe&rsquo;s
+      recovery, not a professional. And if I had a plan, founded on all these
+      frameworks, and if I knew what to ask for from the school, we could tackle this
+      now. So I read research papers, UK and US treatment frameworks, lived experience
+      accounts, every book I could find. I stayed up until midnight while working full
+      time many times to get through training on anxiety and brain science, the sliding
+      in technique, and research global approaches. I suppose I&rsquo;ve always been a
+      researcher.
+    </p>
+
+    <p>
+      Out of that, I built something: an AI tool trained on everything I&rsquo;d
+      learned, that I could tell all about Phoebe — her triggers, her context, her own
+      version of SM — and get strategies back that were totally relevant to her.
+      I&rsquo;ve been using it ever since. It has given me scripts for my child,
+      language to help me advocate with the school, and helped me understand
+      what&rsquo;s going on in my child&rsquo;s head. It has also saved me thousands of
+      pounds. My total spend on private SALT: &pound;0.
+    </p>
+
+    <p>
+      More importantly my daughter is making great progress 18 months in, and
+      she&rsquo;s thriving. We&rsquo;ve gone from no eye contact and zero non-verbal
+      communication at school, to full voice with me in the school building. From too
+      anxious for friends, to playdates and whispered conversations. As I write this in
+      2026 she has just spoken to a teacher for the first time.
+    </p>
+
+    <p>
+      This year I&rsquo;ve put my corporate career on hold to be the trusted person
+      who walks with her up every rung of the talking ladder, because I believe the
+      neural pathways we&rsquo;re building now — the ones that say{' '}
+      <em>I can speak here, I do speak here</em> — will serve her for the rest of her
+      life.
+    </p>
+
+    <p>
+      So while I&rsquo;ve put other things on hold, I have put this site together to
+      share our journey, bring together some of the hard to find resources on clunky
+      websites, and to share the technology I&rsquo;ve built that has helped me, in the
+      hope it will benefit other families and make your journey just a little bit
+      easier.
+    </p>
+
+    <hr />
+
+    <h2>About this site</h2>
+
+    <p>
+      Situational Mutism is a parent-to-parent resource. Everything here comes from
+      lived experience, backed by research, written in plain language. It is not
+      clinical advice — for that, you need a professional. But it&rsquo;s the site I
+      wish had existed when we were at the beginning.
+    </p>
+
+    <p>
+      The AI tool I built for Phoebe is available to other parents as{' '}
+      <a href="https://smpocketcoach.com" target="_blank" rel="noopener">
+        SM Pocket Coach
+      </a>
+      . If you want strategies specific to your child rather than general information,
+      that&rsquo;s where to go.
+    </p>
+
+    <hr />
+
+    <p class="disclaimer">
+      This site provides educational information and personal experience only. It is
+      not a substitute for professional medical or therapeutic advice. Always consult a
+      qualified healthcare professional for clinical concerns.
+    </p>
+  </main>
+</BaseLayout>

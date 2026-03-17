@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../data/constants';
+---
+
+<BaseLayout
+  title="Cookie Policy | Situational Mutism"
+  description="What cookies this site uses, why, and how to control them."
+  canonicalUrl={`${SITE_URL}/cookies`}
+>
+  <div class="static-wrap">
+    <h1>Cookie Policy</h1>
+    <p class="static-date">Last updated: 16 March 2026</p>
+
+    <p>
+      This site uses one type of cookie — Google Analytics — and only loads it{' '}
+      <strong>after you give consent</strong>.
+    </p>
+
+    <h2>Your consent choice</h2>
+    <p>
+      When you click &ldquo;Accept&rdquo; or &ldquo;No thanks&rdquo; on the cookie
+      banner, your choice is saved in your browser&rsquo;s <code>localStorage</code>{' '}
+      under the key <code>sm_cookie_consent</code> for 365 days. This is not a tracking
+      cookie — it stores only your yes/no answer.
+    </p>
+
+    <h2>Google Analytics cookies (consent required)</h2>
+    <p>
+      If you accept, Google Analytics sets <code>_ga</code> and{' '}
+      <code>_ga_XXXXXX</code> cookies which persist for up to 2 years. These distinguish
+      anonymous users and store session state. IP anonymisation is enabled — Google does
+      not store your full IP address.
+    </p>
+
+    <h2>What I do not use cookies for</h2>
+    <p>No advertising, remarketing, social media tracking, or data selling — ever.</p>
+
+    <h2>How to change your cookie choice</h2>
+    <p>
+      Clear your browser&rsquo;s localStorage for this site and the consent banner will
+      reappear. You can also use the{' '}
+      <a
+        href="https://tools.google.com/dlpage/gaoptout"
+        target="_blank"
+        rel="noopener"
+      >
+        Google Analytics opt-out add-on
+      </a>
+      .
+    </p>
+
+    <h2>More information</h2>
+    <p>
+      See the <a href="/privacy">Privacy Policy</a> or email{' '}
+      <a href="mailto:hello@situationalmutism.com">hello@situationalmutism.com</a>.
+    </p>
+  </div>
+</BaseLayout>

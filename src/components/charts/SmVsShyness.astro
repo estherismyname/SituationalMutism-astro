@@ -1,0 +1,47 @@
+---
+const rows = [
+  {
+    factor: 'Warming Up',
+    shyness: 'Fades over time — child warms up in 15–20 minutes',
+    sm: 'Does not warm up — silence persists for the entire year',
+  },
+  {
+    factor: 'Basic Needs',
+    shyness: 'Child will find a way to ask for help, even if barely audible',
+    sm: 'May not ask even when needs are urgent — toileting accidents, not eating',
+  },
+  {
+    factor: 'Home vs School',
+    shyness: 'Generally quiet across all contexts',
+    sm: 'Stark contrast — vibrant at home, silent at school',
+  },
+  {
+    factor: 'Body Language',
+    shyness: 'Blush, look down, fidget — but body stays relatively relaxed',
+    sm: 'Visible freeze — still, blank face, stiff limbs, no eye contact',
+  },
+  {
+    factor: 'Duration',
+    shyness: 'Short settling-in period, then resolves naturally',
+    sm: 'Persists beyond one month — actively prevents participation',
+  },
+];
+---
+
+<figure class="chart-figure" role="img" aria-label="Comparison table of selective mutism versus shyness">
+  <figcaption class="chart-title">Selective Mutism vs Shyness: 5 Key Differences</figcaption>
+  <div class="comparison-table">
+    <div class="comparison-header">
+      <span class="comparison-col-label"></span>
+      <span class="comparison-col-label comparison-shy-label">Shyness</span>
+      <span class="comparison-col-label comparison-sm-label">Selective Mutism</span>
+    </div>
+    {rows.map((row) => (
+      <div class="comparison-row">
+        <span class="comparison-factor">{row.factor}</span>
+        <span class="comparison-cell comparison-shy">{row.shyness}</span>
+        <span class="comparison-cell comparison-sm">{row.sm}</span>
+      </div>
+    ))}
+  </div>
+</figure>

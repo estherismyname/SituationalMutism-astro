@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Situational Mutism"
+  description="The page you were looking for could not be found."
+>
+  <div class="not-found" role="main">
+    <div class="not-found-inner">
+      <span class="not-found-emoji" aria-hidden="true">🫥</span>
+      <h1>
+        This page has
+        <br />
+        <span>gone very quiet.</span>
+      </h1>
+      <p>
+        Ironic, given the subject matter. Whatever you were looking for isn&rsquo;t here
+        — it may have moved, been renamed, or never existed. Either way, let&rsquo;s get
+        you somewhere useful.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">
+          Back to the homepage
+        </a>
+        <a href="/what-is-selective-mutism" class="btn btn-secondary">
+          Start with the basics
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

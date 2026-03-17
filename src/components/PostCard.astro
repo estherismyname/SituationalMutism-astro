@@ -1,0 +1,21 @@
+---
+import { CATEGORIES } from '../data/constants';
+
+interface Props {
+  post: {
+    slug: string;
+    title: string;
+    description: string;
+    category: string;
+  };
+}
+
+const { post } = Astro.props;
+const cfg = CATEGORIES[post.category as keyof typeof CATEGORIES] || CATEGORIES.understanding;
+---
+
+<a href={`/${post.slug}`} class="card" data-cat={post.category}>
+  <span class={`cat-label ${cfg.class}`}>{cfg.label}</span>
+  <div class="card-title">{post.title}</div>
+  <div class="card-desc">{post.description}</div>
+</a>

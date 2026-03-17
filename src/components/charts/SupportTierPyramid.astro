@@ -1,0 +1,22 @@
+---
+const tiers = [
+  { name: 'Specialist', desc: 'Complex/multiple needs — EHCP, specialist provision', width: '45%' },
+  { name: 'Targeted Plus', desc: 'Outside specialist input — SLTs, EPs, OTs via "Experts at Hand"', width: '62%' },
+  { name: 'Targeted', desc: 'Structured school-based support — most children with SM sit here', width: '79%' },
+  { name: 'Universal', desc: 'High-quality adaptive teaching for every child — baseline provision', width: '96%' },
+];
+---
+
+<figure class="chart-figure" role="img" aria-label="SEND four-tier support system pyramid">
+  <figcaption class="chart-title">New SEND Support System: Four Tiers</figcaption>
+  <div class="pyramid-diagram">
+    {tiers.map((tier) => (
+      <div class="pyramid-row" style={`--row-width: ${tier.width}`}>
+        <div class="pyramid-bar">
+          <span class="pyramid-tier-name">{tier.name}</span>
+        </div>
+        <span class="pyramid-desc">{tier.desc}</span>
+      </div>
+    ))}
+  </div>
+</figure>

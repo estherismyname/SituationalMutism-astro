@@ -1,0 +1,25 @@
+---
+const entries = [
+  { year: '1877', term: 'Aphasia Voluntaria', note: 'Latin — implied voluntary absence of speech' },
+  { year: '1930s', term: 'Elective Mutism', note: 'Implied the child was choosing when to speak' },
+  { year: '1994', term: 'Selective Mutism', note: 'DSM shift — from choice to situation, but still misread as manipulation' },
+  { year: 'Now', term: 'Situational Mutism', note: 'Gaining traction — self-explanatory, context-driven' },
+];
+---
+
+<figure class="chart-figure" role="img" aria-label="Timeline showing the evolution of selective mutism terminology">
+  <figcaption class="chart-title">How the Name Has Changed</figcaption>
+  <div class="timeline-diagram">
+    <div class="timeline-line" aria-hidden="true"></div>
+    {entries.map((entry, i) => (
+      <div class={`timeline-entry ${i % 2 === 0 ? 'timeline-above' : 'timeline-below'}`}>
+        <div class="timeline-marker" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">{entry.year}</span>
+          <strong class="timeline-term">{entry.term}</strong>
+          <span class="timeline-note">{entry.note}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>
